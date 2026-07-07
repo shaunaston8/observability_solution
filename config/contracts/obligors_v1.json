@@ -1,0 +1,51 @@
+{
+  "columns": [
+    {
+      "name": "obligor_id",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "name",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "industry",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "country",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "internal_rating",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "rating_date",
+      "nullable": false,
+      "type": "date"
+    },
+    {
+      "name": "pd",
+      "nullable": false,
+      "type": "number"
+    },
+    {
+      "name": "loaded_at",
+      "nullable": false,
+      "type": "datetime"
+    }
+  ],
+  "dataset": "obligors",
+  "domain": "Ratings",
+  "freshness_expectation": "T+1 09:00",
+  "primary_key": [
+    "obligor_id"
+  ],
+  "version": 1
+}

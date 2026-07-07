@@ -1,0 +1,41 @@
+{
+  "columns": [
+    {
+      "name": "recon_id",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "facility_id",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "gl_balance",
+      "nullable": false,
+      "type": "number"
+    },
+    {
+      "name": "risk_system_balance",
+      "nullable": false,
+      "type": "number"
+    },
+    {
+      "name": "recon_date",
+      "nullable": false,
+      "type": "date"
+    },
+    {
+      "name": "loaded_at",
+      "nullable": false,
+      "type": "datetime"
+    }
+  ],
+  "dataset": "gl_reconciliation",
+  "domain": "Finance Reconciliation",
+  "freshness_expectation": "T+1 12:00",
+  "primary_key": [
+    "recon_id"
+  ],
+  "version": 1
+}

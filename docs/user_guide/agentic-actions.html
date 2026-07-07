@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic Actions · RiskLens User Guide</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="layout">
+<nav><div class="brand">RiskLens</div><div class="sub">User Guide</div>
+<div class="section">Start here</div>
+<a href="index.html">Getting Started</a>
+<div class="section">The seven views</div>
+<a href="live-data-health.html">Live Data Health</a>
+<a href="ai-agent-fleet.html">AI Agent Fleet</a>
+<a href="exceptions-feed.html">Exceptions Feed</a>
+<a href="detection-rules.html">Detection Rules</a>
+<a href="agentic-actions.html" class="active">Agentic Actions</a>
+<a href="remediation-log.html">Remediation Log</a>
+<a href="connectors.html">Connectors</a>
+<a href="reports-views.html">Reports & Views</a>
+<div class="section">Reference</div>
+<a href="glossary.html">Glossary</a>
+</nav>
+<main>
+<h1>Agentic Actions</h1>
+<div class="lede">The governance surface: what the platform wants to do, what it did autonomously, and the human controls in between.</div>
+
+<h2>Risk tiers</h2>
+<table>
+<tr><th>Tier</th><th>Behaviour</th></tr>
+<tr><td><span class="badge b-green">LOW</span></td><td>Auto-remediates silently; logged.</td></tr>
+<tr><td><span class="badge b-sky">MEDIUM</span></td><td>Auto-remediates, flagged for retrospective
+review.</td></tr>
+<tr><td><span class="badge b-amber">HIGH</span></td><td>Proposed; holds for explicit human
+approval.</td></tr>
+<tr><td><span class="badge b-red">CRITICAL</span></td><td>Recommend only — human-initiated, with
+<b>two distinct approvers</b> (four-eyes).</td></tr>
+</table>
+<p>The tier scores the <i>selected action in context</i> across four dimensions (regulatory
+materiality, financial materiality + irreversibility, model confidence, data sensitivity) configured
+in <code>config/risk_gating.yaml</code> — thresholds change behaviour with no code changes.</p>
+
+<h2>Proposed — awaiting approval</h2>
+<p>Each card shows the proposed catalogue action, the diagnosis rationale with its runbook citation,
+and the scoring breakdown. Your options:</p>
+<table>
+<tr><th>Button</th><th>Effect</th></tr>
+<tr><td><b>Approve &amp; execute</b></td><td>Records your approval (set your name in <b>Approving
+as</b>), executes the action, verifies the fix, and resolves or rolls back. Critical actions show
+<i>Approve (1 of 2)</i> — a second, <b>different</b> approver must complete it; a repeat approval by
+the same person is rejected.</td></tr>
+<tr><td><b>Reject</b></td><td>Closes the proposal; the exception moves to REJECTED.</td></tr>
+<tr><td><b>Modify</b></td><td>Swap to a <i>different permitted action</i> — the dropdown only offers
+actions whose preconditions passed. Never free text.</td></tr>
+</table>
+
+<h2>Executed autonomously</h2>
+<p>Low/Medium actions that ran without a human, each verified post-execution. Medium entries carry a
+"flagged for retrospective review" marker. Escalated items (verification failed &rarr; automatic
+rollback) appear in their own list.</p>
+
+<h2>Gating what-if simulator</h2>
+<p>Before touching the gating config, test it: adjust the three tier thresholds and <b>Simulate
+against this session</b>. Every gated action from the session is replayed against the proposed
+thresholds, showing exactly which decisions would have needed more (or less) human oversight. The
+simulation is read-only — apply for real by editing <code>config/risk_gating.yaml</code>.</p>
+
+<footer><span>RiskLens &mdash; Credit Risk Data &amp; AI Observability (prototype, synthetic data)</span>
+<span><a href="index.html">Guide home</a></span></footer>
+</main></div></body></html>

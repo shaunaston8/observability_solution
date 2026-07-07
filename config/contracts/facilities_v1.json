@@ -1,0 +1,51 @@
+{
+  "columns": [
+    {
+      "name": "facility_id",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "obligor_id",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "facility_type",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "limit_amount",
+      "nullable": false,
+      "type": "number"
+    },
+    {
+      "name": "currency",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "origination_date",
+      "nullable": false,
+      "type": "date"
+    },
+    {
+      "name": "maturity_date",
+      "nullable": false,
+      "type": "date"
+    },
+    {
+      "name": "loaded_at",
+      "nullable": false,
+      "type": "datetime"
+    }
+  ],
+  "dataset": "facilities",
+  "domain": "Credit Exposures",
+  "freshness_expectation": "T+1 09:00",
+  "primary_key": [
+    "facility_id"
+  ],
+  "version": 1
+}

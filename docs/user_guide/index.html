@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting Started · RiskLens User Guide</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="layout">
+<nav><div class="brand">RiskLens</div><div class="sub">User Guide</div>
+<div class="section">Start here</div>
+<a href="index.html" class="active">Getting Started</a>
+<div class="section">The seven views</div>
+<a href="live-data-health.html">Live Data Health</a>
+<a href="ai-agent-fleet.html">AI Agent Fleet</a>
+<a href="exceptions-feed.html">Exceptions Feed</a>
+<a href="detection-rules.html">Detection Rules</a>
+<a href="agentic-actions.html">Agentic Actions</a>
+<a href="remediation-log.html">Remediation Log</a>
+<a href="connectors.html">Connectors</a>
+<a href="reports-views.html">Reports & Views</a>
+<div class="section">Reference</div>
+<a href="glossary.html">Glossary</a>
+</nav>
+<main>
+<h1>Getting Started</h1>
+<div class="lede">RiskLens is one pane of glass for a credit-risk domain: the platform that watches the data also watches the AI agents that consume it. This guide walks every screen.</div>
+
+<h2>What you are looking at</h2>
+<p>RiskLens demonstrates a four-stage maturity model — <b>Observability &rarr; Detection &rarr;
+Diagnosis &rarr; Agentic Remediation</b> — over a synthetic credit-risk book (seed 42, no real data).
+Data breaks and AI-agent degradation surface in the <a href="exceptions-feed.html">same exceptions
+feed</a>, are diagnosed by the same engine (a live LLM citing operational runbooks), and are governed
+by the same risk-gated, human-in-the-loop controls with a tamper-evident audit trail.</p>
+
+<h2>Starting the app</h2>
+<div class="step"><div class="n">1</div><div>Run <code>setup.ps1</code> once (Windows) or
+<code>./setup.sh</code> (macOS/Linux). Prerequisites: Python 3.11+, Node 18+.</div></div>
+<div class="step"><div class="n">2</div><div>Optionally set <code>ANTHROPIC_API_KEY</code> in your
+terminal for live LLM diagnosis. Without it, the same engine serves clearly-labelled rule-based
+explanations — nothing breaks.</div></div>
+<div class="step"><div class="n">3</div><div>Run <code>run.ps1</code> / <code>./run.sh</code> and open
+<code>http://localhost:5173</code>.</div></div>
+
+<h2>The replay bar</h2>
+<p>Everything in RiskLens happens on a <b>simulated clock</b> replaying ~12 business days
+(2026-06-01 to 2026-06-12) of data batches and agent telemetry in arrival order. The bar at the top
+controls it:</p>
+<table>
+<tr><th>Control</th><th>What it does</th></tr>
+<tr><td><b>Play / Pause</b></td><td>Runs or freezes the clock. Pause at any moment — every drilldown
+works at any simulated time.</td></tr>
+<tr><td><b>Next event</b></td><td>Jumps the clock to the next scheduled event (a batch landing, an
+agent run, a report publishing) and processes it.</td></tr>
+<tr><td><b>Speed</b></td><td>Seconds of real time per simulated day (default 5s/day &asymp; a one-minute
+full timeline).</td></tr>
+<tr><td><b>Instant</b></td><td>Fast-forwards the whole timeline in a few seconds, building the complete
+history. Useful for jumping straight to the end state.</td></tr>
+<tr><td><b>Reset (&#10227;)</b></td><td>Returns to day one and clears everything the replay produced.
+Source data and cached LLM diagnoses survive.</td></tr>
+</table>
+<p>The progress bar carries <b>event markers</b> — one dot per injected break (the red one is the
+golden-path rating downgrade). Hover a dot to see when it lands and what it is; dots light up as the
+clock passes them. Below the bar, a live <b>activity ticker</b> shows the latest detections,
+executions and approvals as they happen — click an entry to jump straight to that exception.</p>
+<p>Navigation is grouped by how you use the platform: <b>Monitor</b> (health, agents) &middot;
+<b>Respond</b> (exceptions, actions, log) &middot; <b>Configure</b> (rules, connectors) &middot;
+<b>Report</b>. Every drilldown has its own URL (e.g. <code>#/exceptions/EXC-1A2B</code>), so browser
+back, refresh and link-sharing all work.</p>
+
+<h2>A seven-minute tour</h2>
+<div class="step"><div class="n">1</div><div>Open <a href="live-data-health.html">Live Data Health</a>
+— all green — and press <b>Play</b>.</div></div>
+<div class="step"><div class="n">2</div><div>Around day 4 the exposures feed misses its deadline: the
+freshness <b>error budget burns on screen</b>, and a Low-tier exception later backfills itself.
+The boring stuff handles itself.</div></div>
+<div class="step"><div class="n">3</div><div>On day 5 a <b>rating downgrade lands but the obligor
+master stays stale</b>, understating RWA. A High exception fires in the
+<a href="exceptions-feed.html">Exceptions Feed</a>: open it to see the LLM diagnosis citing runbook
+RB-007, the permitted-vs-blocked action evaluation, and the masked-before-LLM badge.</div></div>
+<div class="step"><div class="n">4</div><div>Pivot to the <a href="ai-agent-fleet.html">AI Agent
+Fleet</a>: the RWA calculation agent's <b>drift indicator has fired</b> — it consumed the stale-rating
+break. The lineage graph traces source &rarr; tables &rarr; report &rarr; agent. One platform traced a
+data break into AI degradation.</div></div>
+<div class="step"><div class="n">5</div><div>Approve the High-tier fix in
+<a href="agentic-actions.html">Agentic Actions</a>. RWA re-derives, the agent's blocked
+"re-run with corrected input" action unblocks and executes autonomously, drift recovers, and the
+<a href="remediation-log.html">hash-chained log</a> records every step.</div></div>
+<div class="step"><div class="n">6</div><div>Quick hits: run the agent's <b>evals</b> (green post-fix),
+and onboard the held-back limits &amp; covenants dataset live in
+<a href="connectors.html">Connectors</a> — monitoring appears with zero manual rule-writing.</div></div>
+<div class="step"><div class="n">7</div><div>Close in <a href="reports-views.html">Reports &amp;
+Views</a>: generate the board pack and verify chain integrity live.</div></div>
+
+<div class="tip"><b>Tooltips everywhere.</b> Anything with a dotted underline or an &#9432; icon has a
+hover explanation. The UI teaches its own vocabulary.</div>
+
+<footer><span>RiskLens &mdash; Credit Risk Data &amp; AI Observability (prototype, synthetic data)</span>
+<span><a href="index.html">Guide home</a></span></footer>
+</main></div></body></html>

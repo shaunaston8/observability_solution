@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agent Fleet · RiskLens User Guide</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="layout">
+<nav><div class="brand">RiskLens</div><div class="sub">User Guide</div>
+<div class="section">Start here</div>
+<a href="index.html">Getting Started</a>
+<div class="section">The seven views</div>
+<a href="live-data-health.html">Live Data Health</a>
+<a href="ai-agent-fleet.html" class="active">AI Agent Fleet</a>
+<a href="exceptions-feed.html">Exceptions Feed</a>
+<a href="detection-rules.html">Detection Rules</a>
+<a href="agentic-actions.html">Agentic Actions</a>
+<a href="remediation-log.html">Remediation Log</a>
+<a href="connectors.html">Connectors</a>
+<a href="reports-views.html">Reports & Views</a>
+<div class="section">Reference</div>
+<a href="glossary.html">Glossary</a>
+</nav>
+<main>
+<h1>AI Agent Fleet</h1>
+<div class="lede">Every AI agent operating in the domain publishes telemetry into RiskLens through one SDK decorator — including the platform's own diagnosis agent.</div>
+
+<h2>Fleet overview</h2>
+<p>One tile per agent showing health, success rate, human override rate, cost today, and — for
+metric-producing agents — the <b>drift indicator</b>. Health states:
+<span class="badge b-green">HEALTHY</span> <span class="badge b-amber">DEGRADED</span>
+<span class="badge b-red">PAUSED</span>.</p>
+<table>
+<tr><th>Agent</th><th>What it does</th></tr>
+<tr><td>rwa-calc-agent</td><td>Computes portfolio RWA from exposures + latest ratings. It genuinely
+recomputes from the database, so the golden-path stale rating causes real, measurable drift.</td></tr>
+<tr><td>gl-recon-agent</td><td>Auto-matches GL breaks; occasionally fails or is overridden by
+reviewers.</td></tr>
+<tr><td>report-narrative-agent</td><td>Drafts risk commentary under masking guardrails.</td></tr>
+<tr><td>diagnosis-agent</td><td>The platform's own LLM diagnosis engine — the observability platform
+is itself observed.</td></tr>
+</table>
+
+<h2>Per-agent drilldown</h2>
+<table>
+<tr><th>Panel</th><th>What to look for</th></tr>
+<tr><td>Output drift</td><td>The agent's computed RWA (orange) vs the risk system of record (blue).
+Divergence &gt; 5% raises a drift exception linked to the upstream data break.</td></tr>
+<tr><td>Confidence calibration</td><td>Stated confidence vs observed success per bin. Points below the
+diagonal = overconfidence; a large gap raises its own exception.</td></tr>
+<tr><td>Daily metrics</td><td>Success % and override % trends. A rising override rate is a leading
+indicator of eroding trust and is monitored for spikes.</td></tr>
+<tr><td>Upstream data dependencies</td><td>Tables the agent consumes, self-reported on every run.
+This is the hook that links agent degradation to data lineage.</td></tr>
+<tr><td>Guardrail events</td><td>Policy interceptions, e.g. attempts to include masked fields in
+output. Clusters raise an exception proposing to pause the agent.</td></tr>
+<tr><td>Recent runs</td><td>Raw telemetry: outcome, confidence, latency, tokens, cost, output
+metric.</td></tr>
+</table>
+
+<h2>Run evals</h2>
+<p>The <b>Run evals</b> button executes the agent's golden test set (20 input &rarr; expected cases)
+on demand and shows the pass rate with per-case reasons — ongoing model performance monitoring in the
+SR&nbsp;11-7 sense. On the golden path, rwa-calc-agent's pass rate is ~70% while the stale rating is
+open and 100% after the fix.</p>
+
+<h2>Plugging your own agent in</h2>
+<p>Any team's agent joins the fleet with one decorator from <code>sdk/risklens_agent.py</code>, or by
+POSTing OpenTelemetry-inspired events to <code>/api/v1/agent-telemetry</code>. The
+<code>upstream_data_refs</code> field is what powers lineage.</p>
+
+<footer><span>RiskLens &mdash; Credit Risk Data &amp; AI Observability (prototype, synthetic data)</span>
+<span><a href="index.html">Guide home</a></span></footer>
+</main></div></body></html>

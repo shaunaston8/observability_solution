@@ -1,0 +1,28 @@
+# Freshness SLAs with error budgets, per domain dataset.
+# "deadline" is expressed as T+<lag_days> <hour>:00 for each business date.
+# "target" is the fraction of days the deadline must be met over the window.
+
+slas:
+  - sla_id: exposures_freshness
+    domain: Credit Exposures
+    dataset: exposures_daily
+    deadline_lag_days: 1
+    deadline_hour: 9
+    target: 0.99
+    window_days: 30
+
+  - sla_id: ratings_freshness
+    domain: Ratings
+    dataset: ratings_history
+    deadline_lag_days: 1
+    deadline_hour: 9
+    target: 0.98
+    window_days: 30
+
+  - sla_id: gl_recon_freshness
+    domain: Finance Reconciliation
+    dataset: gl_reconciliation
+    deadline_lag_days: 1
+    deadline_hour: 12
+    target: 0.97
+    window_days: 30

@@ -1,0 +1,122 @@
+[
+  {
+    "break_type": "late_feed",
+    "case_id": "DIA-01",
+    "expected_runbook": "RB-001",
+    "query_title": "exposures snapshot missing at deadline batch scheduler"
+  },
+  {
+    "break_type": "orphaned_exposure",
+    "case_id": "DIA-02",
+    "expected_runbook": "RB-002",
+    "query_title": "exposure rows reference missing facility master"
+  },
+  {
+    "break_type": "duplicate_exposures",
+    "case_id": "DIA-03",
+    "expected_runbook": "RB-003",
+    "query_title": "duplicate exposure_id source retry"
+  },
+  {
+    "break_type": "collateral_valuation_gap",
+    "case_id": "DIA-04",
+    "expected_runbook": "RB-004",
+    "query_title": "collateral valuations stale missing revaluation"
+  },
+  {
+    "break_type": "gl_recon_break",
+    "case_id": "DIA-05",
+    "expected_runbook": "RB-005",
+    "query_title": "GL balance risk-system reconciliation break suspense"
+  },
+  {
+    "break_type": "schema_drift",
+    "case_id": "DIA-06",
+    "expected_runbook": "RB-006",
+    "query_title": "header mismatch data contract renamed column"
+  },
+  {
+    "break_type": "rating_staleness",
+    "case_id": "DIA-07",
+    "expected_runbook": "RB-007",
+    "query_title": "obligor master rating stale downgrade RWA understated"
+  },
+  {
+    "break_type": "timezone_inconsistency",
+    "case_id": "DIA-08",
+    "expected_runbook": "RB-008",
+    "query_title": "timestamps mix offset naive batch failover"
+  },
+  {
+    "break_type": "agent_output_drift",
+    "case_id": "DIA-09",
+    "expected_runbook": "RB-009",
+    "query_title": "agent output metric drifts baseline upstream data"
+  },
+  {
+    "break_type": "agent_calibration_breach",
+    "case_id": "DIA-10",
+    "expected_runbook": "RB-010",
+    "query_title": "stated confidence exceeds observed success"
+  },
+  {
+    "break_type": "late_feed",
+    "case_id": "DIA-11",
+    "expected_runbook": "RB-001",
+    "query_title": "exposures snapshot missing at deadline batch scheduler"
+  },
+  {
+    "break_type": "orphaned_exposure",
+    "case_id": "DIA-12",
+    "expected_runbook": "RB-002",
+    "query_title": "exposure rows reference missing facility master"
+  },
+  {
+    "break_type": "duplicate_exposures",
+    "case_id": "DIA-13",
+    "expected_runbook": "RB-003",
+    "query_title": "duplicate exposure_id source retry"
+  },
+  {
+    "break_type": "collateral_valuation_gap",
+    "case_id": "DIA-14",
+    "expected_runbook": "RB-004",
+    "query_title": "collateral valuations stale missing revaluation"
+  },
+  {
+    "break_type": "gl_recon_break",
+    "case_id": "DIA-15",
+    "expected_runbook": "RB-005",
+    "query_title": "GL balance risk-system reconciliation break suspense"
+  },
+  {
+    "break_type": "schema_drift",
+    "case_id": "DIA-16",
+    "expected_runbook": "RB-006",
+    "query_title": "header mismatch data contract renamed column"
+  },
+  {
+    "break_type": "rating_staleness",
+    "case_id": "DIA-17",
+    "expected_runbook": "RB-007",
+    "query_title": "obligor master rating stale downgrade RWA understated"
+  },
+  {
+    "break_type": "timezone_inconsistency",
+    "case_id": "DIA-18",
+    "expected_runbook": "RB-008",
+    "query_title": "timestamps mix offset naive batch failover"
+  },
+  {
+    "break_type": "agent_output_drift",
+    "case_id": "DIA-19",
+    "expected_runbook": "RB-009",
+    "query_title": "agent output metric drifts baseline upstream data"
+  },
+  {
+    "break_type": "agent_calibration_breach",
+    "case_id": "DIA-20",
+    "expected_runbook": "RB-010",
+    "query_title": "stated confidence exceeds observed success"
+  }
+]

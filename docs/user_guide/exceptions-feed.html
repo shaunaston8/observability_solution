@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exceptions Feed · RiskLens User Guide</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="layout">
+<nav><div class="brand">RiskLens</div><div class="sub">User Guide</div>
+<div class="section">Start here</div>
+<a href="index.html">Getting Started</a>
+<div class="section">The seven views</div>
+<a href="live-data-health.html">Live Data Health</a>
+<a href="ai-agent-fleet.html">AI Agent Fleet</a>
+<a href="exceptions-feed.html" class="active">Exceptions Feed</a>
+<a href="detection-rules.html">Detection Rules</a>
+<a href="agentic-actions.html">Agentic Actions</a>
+<a href="remediation-log.html">Remediation Log</a>
+<a href="connectors.html">Connectors</a>
+<a href="reports-views.html">Reports & Views</a>
+<div class="section">Reference</div>
+<a href="glossary.html">Glossary</a>
+</nav>
+<main>
+<h1>Exceptions Feed</h1>
+<div class="lede">The unified feed: data breaks and AI-agent degradation, one queue, one diagnosis engine, one set of controls.</div>
+
+<h2>Correlated incidents</h2>
+<p>Related exceptions are clustered into <b>incidents</b> at the top of the feed — linked by lineage
+(an agent exception tracing to its upstream data break) or by locality (same dataset and business
+date). The golden path appears as a single incident spanning
+<span class="badge b-sky">DATA &harr; AI</span>. Click any member chip to open it.</p>
+
+<h2>The feed</h2>
+<p>The feed is a work queue: triage tabs split it into <b>Needs approval</b> / <b>Open</b> /
+<b>Resolved</b> / <b>All</b> (with live counts), rows carry a severity colour accent on their left
+edge, and timestamps are relative to the simulated clock. Filter further by source (data / agent) and
+severity. Column meanings:</p>
+<table>
+<tr><th>Column</th><th>Meaning</th></tr>
+<tr><td>severity</td><td>Impact of the break itself, set by the detection rule.</td></tr>
+<tr><td>kind</td><td>Data break or AI-agent degradation — same feed either way.</td></tr>
+<tr><td>state</td><td>Position in the enforced lifecycle (see below).</td></tr>
+<tr><td>tier</td><td>Risk gating of the <i>selected remediation action</i> — distinct from
+severity.</td></tr>
+</table>
+<div class="tip"><b>Saved views:</b> name and save any filter combination; recall it from the chip
+row. Views persist per user and survive restarts.</div>
+
+<h2>Exception drilldown</h2>
+<p>When an exception is awaiting approval, an <b>approval bar</b> sits directly under the title:
+set your approver name and Approve / Reject / Modify without leaving the drilldown — the same
+governed controls as the <a href="agentic-actions.html">Agentic Actions</a> panel, including
+four-eyes progress on Critical items. The linked upstream data break in the lineage card is
+clickable, as are exception IDs in the remediation log, incidents and activity ticker.</p>
+<table>
+<tr><th>Panel</th><th>What it shows</th></tr>
+<tr><td>Diagnosis</td><td>Plain-language root cause with the <b>cited runbook entry</b> (retrieved by
+BM25 from the ops corpus), confidence, and badges: <span class="badge b-green">DATA MINIMISED BEFORE
+LLM</span> (names pseudonymised, amounts bucketed before anything left the platform) and LIVE LLM /
+RULE-BASED (which engine path served it).</td></tr>
+<tr><td>Lineage &amp; blast radius</td><td>A graph of source system &rarr; broken dataset &rarr;
+downstream datasets &rarr; report &rarr; consuming agents. Broken nodes pulse red; the caption counts
+the blast radius.</td></tr>
+<tr><td>Affected records</td><td>Record ids in scope, financial/RWA impact, and — for contract
+violations — the old-vs-new schema diff.</td></tr>
+<tr><td>Action catalogue evaluation</td><td>Every catalogue action for this break type, marked
+<span class="badge b-green">PERMITTED</span> or <span class="badge b-red">BLOCKED</span> with each
+precondition's pass/fail reason evaluated against live data. <b>The AI selects from actions we
+defined — it cannot invent a fix.</b></td></tr>
+<tr><td>Risk-tier scoring</td><td>The four gating dimensions and the weighted total that produced the
+tier.</td></tr>
+<tr><td>Lifecycle</td><td>Every state transition with actor and timestamp, straight from the
+hash-chained log.</td></tr>
+</table>
+
+<h2>The lifecycle</h2>
+<p><code>DETECTED &rarr; TRIAGED &rarr; DIAGNOSED &rarr; ACTION_PROPOSED &rarr; [gate] &rarr;
+EXECUTING &rarr; VERIFYING &rarr; RESOLVED</code>. If verification fails, reversible actions roll back
+automatically and escalate; a human can REJECT or SUPPRESS (false positive) from any non-terminal
+state. Illegal jumps are impossible in code, not just avoided.</p>
+
+<footer><span>RiskLens &mdash; Credit Risk Data &amp; AI Observability (prototype, synthetic data)</span>
+<span><a href="index.html">Guide home</a></span></footer>
+</main></div></body></html>

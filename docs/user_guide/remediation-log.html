@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remediation Log · RiskLens User Guide</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="layout">
+<nav><div class="brand">RiskLens</div><div class="sub">User Guide</div>
+<div class="section">Start here</div>
+<a href="index.html">Getting Started</a>
+<div class="section">The seven views</div>
+<a href="live-data-health.html">Live Data Health</a>
+<a href="ai-agent-fleet.html">AI Agent Fleet</a>
+<a href="exceptions-feed.html">Exceptions Feed</a>
+<a href="detection-rules.html">Detection Rules</a>
+<a href="agentic-actions.html">Agentic Actions</a>
+<a href="remediation-log.html" class="active">Remediation Log</a>
+<a href="connectors.html">Connectors</a>
+<a href="reports-views.html">Reports & Views</a>
+<div class="section">Reference</div>
+<a href="glossary.html">Glossary</a>
+</nav>
+<main>
+<h1>Remediation Log</h1>
+<div class="lede">The append-only, hash-chained audit trail: every detection, transition, execution, approval, verification and rollback.</div>
+
+<h2>How the chain works</h2>
+<p>Each row stores <code>sha256(previous_row_hash + payload)</code>. Editing or deleting any
+historical row breaks verification from that point forward — the log is tamper-evident by
+construction, not by policy. The header badge shows live chain status; <b>Verify chain now</b>
+recomputes every hash on demand (do it in front of the audience).</p>
+
+<h2>Reading the log</h2>
+<table>
+<tr><th>Event type</th><th>Meaning</th></tr>
+<tr><td><code>exception_detected</code></td><td>A break entered the feed.</td></tr>
+<tr><td><code>state_transition</code></td><td>A lifecycle move, with from &rarr; to, actor and
+reason.</td></tr>
+<tr><td><code>action_executed</code></td><td>A remediation ran — the payload carries the
+<b>before / after</b> summary.</td></tr>
+<tr><td><code>human_approval</code></td><td>Who approved what, including <i>n of m</i> for four-eyes
+approvals.</td></tr>
+<tr><td><code>verification_passed / _failed</code></td><td>The post-execution check re-running the
+originating rule.</td></tr>
+<tr><td><code>rollback_executed</code></td><td>A failed remediation was automatically reversed before
+escalation.</td></tr>
+</table>
+<div class="tip"><b>Every row shows the first 8 characters of its hash.</b> The full chain is exposed
+at <code>/api/remediation-log</code> for auditors.</div>
+
+<footer><span>RiskLens &mdash; Credit Risk Data &amp; AI Observability (prototype, synthetic data)</span>
+<span><a href="index.html">Guide home</a></span></footer>
+</main></div></body></html>

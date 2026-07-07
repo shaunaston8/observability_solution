@@ -1,0 +1,127 @@
+# RiskLens detection rules. Each rule maps to a checker function in
+# backend/detection/engine.py. Thresholds live here, not in code.
+
+rules:
+  - rule_id: freshness_exposures
+    break_type: late_feed
+    table: exposures_daily
+    severity: low
+    params:
+      # expected by T+1 09:00 (matches config/slas.yaml)
+      deadline_hour: 9
+      deadline_lag_days: 1
+    description: Exposures snapshot for a business date has not arrived by the SLA deadline.
+
+  - rule_id: orphaned_exposures
+    break_type: orphaned_exposure
+    table: exposures_daily
+    severity: medium
+    params: {}
+    description: Exposure rows reference a facility_id that does not exist in the facilities master.
+
+  - rule_id: rating_staleness
+    break_type: rating_staleness
+    table: obligors
+    severity: high
+    params:
+      min_rwa_impact: 1000000    # only raise when RWA impact exceeds this
+    description: A newer rating exists in ratings_history than the rating on the obligor master feeding RWA.
+
+  - rule_id: collateral_valuation_gap
+    break_type: collateral_valuation_gap
+    table: collateral
+    severity: medium
+    params:
+      max_age_days: 540          # valuations older than ~18 months are stale
+    description: Collateral valuation is missing or older than the permitted revaluation window.
+
+  - rule_id: gl_recon_break
+    break_type: gl_recon_break
+    table: gl_reconciliation
+    severity: high
+    params:
+      tolerance: 1000            # abs(gl - risk) above this is a break
+    description: GL balance and risk-system balance disagree beyond tolerance.
+
+  - rule_id: duplicate_exposures
+    break_type: duplicate_exposures
+    table: exposures_daily
+    severity: medium
+    params: {}
+    description: The same exposure_id appears more than once for a snapshot date (source retry).
+
+  # schema_drift is raised by the connector layer as a data-contract violation;
+  # listed here so it participates in coverage reporting and severity mapping.
+  - rule_id: schema_drift_contract
+    break_type: schema_drift
+    table: exposures_daily
+    severity: medium
+    params: {}
+    description: Source batch header does not match the registered data contract (contract violation).
+
+  - rule_id: timezone_inconsistency
+    break_type: timezone_inconsistency
+    table: ratings_history
+    severity: low
+    params: {}
+    description: Timestamps within one batch mix timezone conventions (offset-tagged vs naive).
+
+  # ---- AI observability rules ----
+  - rule_id: agent_output_drift
+    break_type: agent_output_drift
+    table: agent_telemetry
+    severity: high
+    params:
+      window_days: 3
+      drift_pct: 0.05            # |today - rolling mean| / mean above 5%
+      metric_agents: [rwa-calc-agent]
+    description: Statistical drift on an agent's output distribution versus its rolling baseline.
+
+  - rule_id: agent_calibration_breach
+    break_type: agent_calibration_breach
+    table: agent_telemetry
+    severity: medium
+    params:
+      min_bin_count: 6
+      max_gap: 0.20              # stated confidence minus observed success rate
+    description: Agent's stated confidence exceeds observed success rate (overconfidence).
+
+  - rule_id: agent_override_spike
+    break_type: agent_override_spike
+    table: agent_telemetry
+    severity: medium
+    params:
+      window_days: 2
+      baseline_days: 4
+      spike_ratio: 2.5
+      min_overrides: 4
+    description: Human override rate has spiked versus baseline - a leading indicator of eroding trust.
+
+  - rule_id: agent_guardrail_cluster
+    break_type: agent_guardrail_cluster
+    table: agent_telemetry
+    severity: medium
+    params:
+      window_days: 1
+      min_events: 3
+    description: Cluster of guardrail violations from one agent within a short window.
+
+# Learned anomaly monitors: no hand-written thresholds. Baselines (mean/std)
+# are learned from each dataset's own per-business-date history at runtime;
+# a metric deviating more than z_threshold standard deviations raises an
+# `anomaly` exception. std_floor_pct stops tiny variances exploding z-scores.
+anomaly_monitors:
+  z_threshold: 3.0
+  min_history_days: 2
+  std_floor_pct: 0.005
+  datasets:
+    - dataset: exposures_daily
+      date_column: snapshot_date
+      metrics: [row_count, "avg:ead", "avg:lgd"]
+    - dataset: gl_reconciliation
+      date_column: recon_date
+      metrics: [row_count, "avg:gl_balance"]
+
+# Diagnosis routing: severities at or above this level get a live LLM diagnosis;
+# below it, the same engine uses its rule-based path (still citing runbooks).
+llm_min_severity: high

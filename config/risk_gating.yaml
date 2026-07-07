@@ -1,0 +1,68 @@
+# RiskLens risk-gating matrix.
+# Scores the *selected action in context* across four dimensions, sums the
+# weighted scores, and maps the total to a tier. Editing thresholds here
+# changes gating behaviour with no code changes.
+
+tiers:
+  # total weighted score <= low_max  -> Low      (auto-remediate silently)
+  # total <= medium_max              -> Medium   (auto-remediate, flag for review)
+  # total <= high_max                -> High     (propose, hold for human approval)
+  # total >  high_max                -> Critical (recommend only)
+  low_max: 3
+  medium_max: 6
+  high_max: 10
+
+dimensions:
+  regulatory_materiality:
+    weight: 1.0
+    # scored from the exception/action context flag `feeds_regulatory_report`
+    feeds_regulatory_report: 4
+    default: 1
+
+  financial_materiality:
+    weight: 1.0
+    # scored from `financial_amount` (absolute monetary impact of the records
+    # in scope), then bumped if the action is irreversible
+    buckets:
+      - max: 100000
+        score: 0
+      - max: 5000000
+        score: 1
+      - max: 50000000
+        score: 2
+      - max: null        # anything larger
+        score: 3
+    irreversible_penalty: 2
+
+  model_confidence:
+    weight: 1.0
+    # scored from the diagnosis confidence
+    map:
+      high: 0
+      medium: 1
+      low: 2
+      none: 3
+
+  data_sensitivity:
+    weight: 1.0
+    # scored from the action's declared data sensitivity
+    map:
+      public: 0
+      internal: 1
+      confidential: 2
+      restricted: 3
+
+# Maker-checker controls on human approvals. four_eyes rejects a repeat
+# approval by the same person; Critical actions need two distinct approvers.
+approvals:
+  four_eyes: true
+  required_by_tier:
+    High: 1
+    Critical: 2
+
+# Break types that always escalate at least one tier regardless of score
+tier_floors:
+  gl_recon_break_above_materiality: Critical
+
+# GL materiality threshold used by propose_gl_adjustment preconditions
+gl_materiality_threshold: 250000

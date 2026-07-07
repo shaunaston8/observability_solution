@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connectors · RiskLens User Guide</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="layout">
+<nav><div class="brand">RiskLens</div><div class="sub">User Guide</div>
+<div class="section">Start here</div>
+<a href="index.html">Getting Started</a>
+<div class="section">The seven views</div>
+<a href="live-data-health.html">Live Data Health</a>
+<a href="ai-agent-fleet.html">AI Agent Fleet</a>
+<a href="exceptions-feed.html">Exceptions Feed</a>
+<a href="detection-rules.html">Detection Rules</a>
+<a href="agentic-actions.html">Agentic Actions</a>
+<a href="remediation-log.html">Remediation Log</a>
+<a href="connectors.html" class="active">Connectors</a>
+<a href="reports-views.html">Reports & Views</a>
+<div class="section">Reference</div>
+<a href="glossary.html">Glossary</a>
+</nav>
+<main>
+<h1>Connectors</h1>
+<div class="lede">All data enters RiskLens through the pluggable connector framework — nothing is hardwired. This is also where new datasets are onboarded live.</div>
+
+<h2>The registry</h2>
+<p>Each connector shows its type, source, target domain and table, schedule, last sync and health:</p>
+<table>
+<tr><th>Type</th><th>What it does</th></tr>
+<tr><td><code>file_drop</code></td><td>Watches a folder for CSV batches (the exposures feed). Late
+batches are <b>staged</b>, not auto-loaded — backfill is an explicit, gated remediation.</td></tr>
+<tr><td><code>rest_api</code></td><td>Polls a source-system API (the simulated CreditMaster serves
+obligors and ratings).</td></tr>
+<tr><td><code>database</code></td><td>Reads an upstream database (facilities, collateral, GL
+recon).</td></tr>
+</table>
+<p>Every inbound batch header is validated against the dataset's <b>data contract</b>. A mismatch —
+like the mid-timeline <code>drawn_amount &rarr; drawn_amt</code> rename — holds the batch and raises
+a schema-drift exception with an old-vs-new diff.</p>
+
+<h2>Add Dataset wizard</h2>
+<div class="step"><div class="n">1</div><div>Pick the connector type and point at the source. The
+limits &amp; covenants extract is held back from the initial load precisely for this demo
+moment.</div></div>
+<div class="step"><div class="n">2</div><div><b>Schema inference</b>: types, null profile, candidate
+keys and candidate foreign keys (probed against known masters) are inferred from the data.</div></div>
+<div class="step"><div class="n">3</div><div><b>Provision</b>: a versioned data contract is registered
+and baseline health checks — completeness, freshness, uniqueness — are auto-provisioned. Monitoring
+appears with zero manual rule-writing.</div></div>
+
+<h2>Data contracts / schema registry</h2>
+<p>Versioned agreements per dataset: columns, types, nullability, keys and a freshness expectation.
+Contracts are the gate that makes schema drift a governed event instead of a silent breakage.</p>
+
+<footer><span>RiskLens &mdash; Credit Risk Data &amp; AI Observability (prototype, synthetic data)</span>
+<span><a href="index.html">Guide home</a></span></footer>
+</main></div></body></html>

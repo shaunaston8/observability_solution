@@ -1,0 +1,183 @@
+# RiskLens remediation action catalogue.
+# The LLM never invents actions: it selects from this enumerated catalogue,
+# filtered by break type and runtime preconditions. Every action the system
+# can ever take exists here before the LLM is involved.
+#
+# Preconditions are named predicates (registered in backend/workflow/preconditions.py)
+# evaluated against live record/agent state at DIAGNOSED time.
+
+actions:
+  - action_id: quarantine_record
+    name: Quarantine record(s)
+    description: Move the affected records into the quarantine store so they cannot flow to downstream reports, pending manual review.
+    applicable_break_types: [orphaned_exposure, duplicate_exposures]
+    preconditions:
+      - predicate: not_consumed_by_report_snapshot
+    reversible: true
+    rollback_procedure: restore_from_quarantine
+    risk_dimension_defaults:
+      data_sensitivity: internal
+      feeds_regulatory_report: false
+    executor: exec_quarantine_record
+
+  - action_id: dedupe_retry_batch
+    name: De-duplicate retried batch
+    description: Delete duplicate exposure rows created by a source-system retry, keeping exactly one copy of each business key.
+    applicable_break_types: [duplicate_exposures]
+    preconditions:
+      - predicate: duplicates_byte_identical
+    reversible: true
+    rollback_procedure: restore_deleted_duplicates
+    risk_dimension_defaults:
+      data_sensitivity: internal
+      feeds_regulatory_report: false
+    executor: exec_dedupe_retry_batch
+
+  - action_id: backfill_late_feed
+    name: Backfill late-arriving feed
+    description: Ingest the late-arriving source batch now that it is fully present, restoring completeness and freshness for the missed business date.
+    applicable_break_types: [late_feed]
+    preconditions:
+      - predicate: late_batch_fully_present
+    reversible: true
+    rollback_procedure: remove_backfilled_batch
+    risk_dimension_defaults:
+      data_sensitivity: internal
+      feeds_regulatory_report: false
+    executor: exec_backfill_late_feed
+
+  - action_id: apply_current_rating_rederive_rwa
+    name: Apply current rating and re-derive RWA
+    description: Update the obligor master with the most recent rating from ratings_history and recompute RWA on all affected exposure snapshots using the approved PD/LGD/EAD formula.
+    applicable_break_types: [rating_staleness]
+    preconditions:
+      - predicate: newer_rating_exists
+      - predicate: rwa_delta_below_cap
+        params:
+          cap_pct: 0.25
+    reversible: true
+    rollback_procedure: restore_previous_rating_and_rwa
+    risk_dimension_defaults:
+      data_sensitivity: confidential
+      feeds_regulatory_report: true
+    executor: exec_apply_current_rating_rederive_rwa
+
+  - action_id: flag_rating_for_review
+    name: Flag rating for credit-officer review
+    description: Create a review task for the credit officer without mutating the obligor master. Fallback when automatic re-derivation preconditions fail.
+    applicable_break_types: [rating_staleness]
+    preconditions: []
+    reversible: true
+    rollback_procedure: close_review_task
+    risk_dimension_defaults:
+      data_sensitivity: internal
+      feeds_regulatory_report: false
+    executor: exec_flag_rating_for_review
+
+  - action_id: request_collateral_revaluation
+    name: Request collateral revaluation
+    description: Raise a revaluation task with the collateral operations team for stale or missing valuations. Creates a task; does not mutate data.
+    applicable_break_types: [collateral_valuation_gap]
+    preconditions:
+      - predicate: facility_active
+    reversible: true
+    rollback_procedure: close_revaluation_task
+    risk_dimension_defaults:
+      data_sensitivity: internal
+      feeds_regulatory_report: false
+    executor: exec_request_collateral_revaluation
+
+  - action_id: propose_gl_adjustment
+    name: Propose GL adjustment
+    description: Draft a general-ledger adjustment journal for the reconciliation break, routed to Finance for posting.
+    applicable_break_types: [gl_recon_break]
+    preconditions:
+      - predicate: gl_break_below_materiality
+    reversible: true
+    rollback_procedure: withdraw_gl_adjustment
+    risk_dimension_defaults:
+      data_sensitivity: confidential
+      feeds_regulatory_report: true
+    executor: exec_propose_gl_adjustment
+
+  - action_id: remap_schema_field
+    name: Re-map renamed schema field
+    description: Apply a column mapping for a confidently-matched field rename and ingest the held batch under the existing data contract.
+    applicable_break_types: [schema_drift]
+    preconditions:
+      - predicate: rename_confidently_mapped
+        params:
+          min_similarity: 0.7
+    reversible: true
+    rollback_procedure: remove_remapped_batch
+    risk_dimension_defaults:
+      data_sensitivity: internal
+      feeds_regulatory_report: false
+    executor: exec_remap_schema_field
+
+  - action_id: normalize_timestamps
+    name: Normalise timestamps to canonical timezone
+    description: Convert inconsistent timestamps in the affected batch to the source system's canonical timezone as declared in connector configuration.
+    applicable_break_types: [timezone_inconsistency]
+    preconditions:
+      - predicate: canonical_tz_known
+    reversible: true
+    rollback_procedure: restore_original_timestamps
+    risk_dimension_defaults:
+      data_sensitivity: internal
+      feeds_regulatory_report: false
+    executor: exec_normalize_timestamps
+
+  - action_id: suppress_downstream_publication
+    name: Suppress downstream publication
+    description: Hold the affected downstream report from publishing until the underlying break is resolved.
+    applicable_break_types: [rating_staleness, gl_recon_break, orphaned_exposure, schema_drift]
+    preconditions:
+      - predicate: report_not_yet_published
+      - predicate: severity_at_least
+        params:
+          min_severity: high
+    reversible: true
+    rollback_procedure: release_publication_hold
+    risk_dimension_defaults:
+      data_sensitivity: internal
+      feeds_regulatory_report: true
+    executor: exec_suppress_downstream_publication
+
+  - action_id: raise_data_quality_task
+    name: Raise data-quality task
+    description: Create a data-quality task for the data steward of the affected dataset, carrying the breached rule, thresholds and sample records. Does not mutate data - user-defined rules route to human owners.
+    applicable_break_types: [user_rule_breach, anomaly]
+    preconditions: []
+    reversible: true
+    rollback_procedure: close_data_quality_task
+    risk_dimension_defaults:
+      data_sensitivity: internal
+      feeds_regulatory_report: false
+    executor: exec_raise_data_quality_task
+
+  - action_id: pause_agent
+    name: Pause agent
+    description: Pause the affected AI agent so it stops producing outputs until the degradation is investigated.
+    applicable_break_types: [agent_output_drift, agent_guardrail_cluster, agent_calibration_breach, agent_override_spike]
+    preconditions:
+      - predicate: agent_currently_active
+    reversible: true
+    rollback_procedure: resume_agent
+    risk_dimension_defaults:
+      data_sensitivity: restricted   # pausing a production agent is a High-tier act
+      feeds_regulatory_report: true
+    executor: exec_pause_agent
+
+  - action_id: rerun_agent_corrected_input
+    name: Re-run agent with corrected input
+    description: Re-execute the affected agent runs now that the upstream data break has been resolved, replacing the drifted outputs.
+    applicable_break_types: [agent_output_drift]
+    preconditions:
+      - predicate: upstream_data_break_resolved
+    reversible: true
+    rollback_procedure: restore_previous_agent_outputs
+    risk_dimension_defaults:
+      data_sensitivity: internal
+      feeds_regulatory_report: true
+    executor: exec_rerun_agent_corrected_input

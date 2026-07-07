@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+frontend/dist/
+.pytest_cache/
+
+# Generated/runtime data - rebuilt deterministically (seed=42) by
+# `python -m backend.generators.generate_data`, run automatically by
+# setup.ps1 / setup.sh. Nothing here should be committed.
+data/sources/
+data/file_drop/
+data/holdback/
+data/reports/
+data/break_manifest.json
+data/runbooks.json
+data/risklens.db*
+data/diagnosis_cache.db
+
+# Onboarded-at-runtime contract (created live by the Add Dataset wizard demo)
+config/contracts/limits_covenants_v*.json
+
+# Local env / secrets
+.env
+.env.*

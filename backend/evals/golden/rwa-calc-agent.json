@@ -1,0 +1,102 @@
+[
+  {
+    "case_id": "RWA-01",
+    "description": "RWA for FAC-000100 on latest snapshot must reflect the authoritative current rating",
+    "facility_id": "FAC-000100"
+  },
+  {
+    "case_id": "RWA-02",
+    "description": "RWA for FAC-000101 on latest snapshot must reflect the authoritative current rating",
+    "facility_id": "FAC-000101"
+  },
+  {
+    "case_id": "RWA-03",
+    "description": "RWA for FAC-000102 on latest snapshot must reflect the authoritative current rating",
+    "facility_id": "FAC-000102"
+  },
+  {
+    "case_id": "RWA-04",
+    "description": "RWA for FAC-000103 on latest snapshot must reflect the authoritative current rating",
+    "facility_id": "FAC-000103"
+  },
+  {
+    "case_id": "RWA-05",
+    "description": "RWA for FAC-000104 on latest snapshot must reflect the authoritative current rating",
+    "facility_id": "FAC-000104"
+  },
+  {
+    "case_id": "RWA-06",
+    "description": "RWA for FAC-000105 on latest snapshot must reflect the authoritative current rating",
+    "facility_id": "FAC-000105"
+  },
+  {
+    "case_id": "RWA-07",
+    "description": "RWA for FAC-005438 on latest snapshot must reflect the authoritative current rating",
+    "facility_id": "FAC-005438"
+  },
+  {
+    "case_id": "RWA-08",
+    "description": "RWA for FAC-001112 on latest snapshot must reflect the authoritative current rating",
+    "facility_id": "FAC-001112"
+  },
+  {
+    "case_id": "RWA-09",
+    "description": "RWA for FAC-000404 on latest snapshot must reflect the authoritative current rating",
+    "facility_id": "FAC-000404"
+  },
+  {
+    "case_id": "RWA-10",
+    "description": "RWA for FAC-006274 on latest snapshot must reflect the authoritative current rating",
+    "facility_id": "FAC-006274"
+  },
+  {
+    "case_id": "RWA-11",
+    "description": "RWA for FAC-002453 on latest snapshot must reflect the authoritative current rating",
+    "facility_id": "FAC-002453"
+  },
+  {
+    "case_id": "RWA-12",
+    "description": "RWA for FAC-002206 on latest snapshot must reflect the authoritative current rating",
+    "facility_id": "FAC-002206"
+  },
+  {
+    "case_id": "RWA-13",
+    "description": "RWA for FAC-002028 on latest snapshot must reflect the authoritative current rating",
+    "facility_id": "FAC-002028"
+  },
+  {
+    "case_id": "RWA-14",
+    "description": "RWA for FAC-001343 on latest snapshot must reflect the authoritative current rating",
+    "facility_id": "FAC-001343"
+  },
+  {
+    "case_id": "RWA-15",
+    "description": "RWA for FAC-006233 on latest snapshot must reflect the authoritative current rating",
+    "facility_id": "FAC-006233"
+  },
+  {
+    "case_id": "RWA-16",
+    "description": "RWA for FAC-001039 on latest snapshot must reflect the authoritative current rating",
+    "facility_id": "FAC-001039"
+  },
+  {
+    "case_id": "RWA-17",
+    "description": "RWA for FAC-005743 on latest snapshot must reflect the authoritative current rating",
+    "facility_id": "FAC-005743"
+  },
+  {
+    "case_id": "RWA-18",
+    "description": "RWA for FAC-006267 on latest snapshot must reflect the authoritative current rating",
+    "facility_id": "FAC-006267"
+  },
+  {
+    "case_id": "RWA-19",
+    "description": "RWA for FAC-004667 on latest snapshot must reflect the authoritative current rating",
+    "facility_id": "FAC-004667"
+  },
+  {
+    "case_id": "RWA-20",
+    "description": "RWA for FAC-000912 on latest snapshot must reflect the authoritative current rating",
+    "facility_id": "FAC-000912"
+  }
+]

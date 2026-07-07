@@ -1,0 +1,38 @@
+{
+  "columns": [
+    {
+      "name": "obligor_id",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "rating",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "rating_date",
+      "nullable": false,
+      "type": "date"
+    },
+    {
+      "name": "source_system",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "loaded_at",
+      "nullable": false,
+      "type": "datetime"
+    }
+  ],
+  "dataset": "ratings_history",
+  "domain": "Ratings",
+  "freshness_expectation": "T+1 09:00",
+  "primary_key": [
+    "obligor_id",
+    "rating_date",
+    "source_system"
+  ],
+  "version": 1
+}

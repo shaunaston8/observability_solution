@@ -1,0 +1,41 @@
+{
+  "columns": [
+    {
+      "name": "collateral_id",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "facility_id",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "collateral_type",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "valuation_amount",
+      "nullable": true,
+      "type": "number"
+    },
+    {
+      "name": "valuation_date",
+      "nullable": false,
+      "type": "date"
+    },
+    {
+      "name": "loaded_at",
+      "nullable": false,
+      "type": "datetime"
+    }
+  ],
+  "dataset": "collateral",
+  "domain": "Collateral",
+  "freshness_expectation": "T+2 12:00",
+  "primary_key": [
+    "collateral_id"
+  ],
+  "version": 1
+}

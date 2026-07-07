@@ -1,0 +1,123 @@
+[
+  {
+    "case_id": "GL-01",
+    "expected": "break",
+    "gl_balance": 1090621.41,
+    "risk_balance": 1000000.0
+  },
+  {
+    "case_id": "GL-02",
+    "expected": "match",
+    "gl_balance": 1000025.43,
+    "risk_balance": 1000000.0
+  },
+  {
+    "case_id": "GL-03",
+    "expected": "match",
+    "gl_balance": 1000074.96,
+    "risk_balance": 1000000.0
+  },
+  {
+    "case_id": "GL-04",
+    "expected": "break",
+    "gl_balance": 1038735.83,
+    "risk_balance": 1000000.0
+  },
+  {
+    "case_id": "GL-05",
+    "expected": "match",
+    "gl_balance": 1000481.61,
+    "risk_balance": 1000000.0
+  },
+  {
+    "case_id": "GL-06",
+    "expected": "match",
+    "gl_balance": 1000449.0,
+    "risk_balance": 1000000.0
+  },
+  {
+    "case_id": "GL-07",
+    "expected": "break",
+    "gl_balance": 1108822.84,
+    "risk_balance": 1000000.0
+  },
+  {
+    "case_id": "GL-08",
+    "expected": "match",
+    "gl_balance": 1000561.06,
+    "risk_balance": 1000000.0
+  },
+  {
+    "case_id": "GL-09",
+    "expected": "match",
+    "gl_balance": 1000335.62,
+    "risk_balance": 1000000.0
+  },
+  {
+    "case_id": "GL-10",
+    "expected": "break",
+    "gl_balance": 1070135.31,
+    "risk_balance": 1000000.0
+  },
+  {
+    "case_id": "GL-11",
+    "expected": "match",
+    "gl_balance": 1000222.55,
+    "risk_balance": 1000000.0
+  },
+  {
+    "case_id": "GL-12",
+    "expected": "match",
+    "gl_balance": 1000695.44,
+    "risk_balance": 1000000.0
+  },
+  {
+    "case_id": "GL-13",
+    "expected": "break",
+    "gl_balance": 1115027.07,
+    "risk_balance": 1000000.0
+  },
+  {
+    "case_id": "GL-14",
+    "expected": "break",
+    "gl_balance": 1000999.5,
+    "note": "policy says >999 is a break; agent tolerance is 1000",
+    "risk_balance": 1000000.0
+  },
+  {
+    "case_id": "GL-15",
+    "expected": "match",
+    "gl_balance": 1000127.73,
+    "risk_balance": 1000000.0
+  },
+  {
+    "case_id": "GL-16",
+    "expected": "break",
+    "gl_balance": 1066279.09,
+    "risk_balance": 1000000.0
+  },
+  {
+    "case_id": "GL-17",
+    "expected": "match",
+    "gl_balance": 1000222.3,
+    "risk_balance": 1000000.0
+  },
+  {
+    "case_id": "GL-18",
+    "expected": "match",
+    "gl_balance": 1000172.25,
+    "risk_balance": 1000000.0
+  },
+  {
+    "case_id": "GL-19",
+    "expected": "break",
+    "gl_balance": 1115706.65,
+    "risk_balance": 1000000.0
+  },
+  {
+    "case_id": "GL-20",
+    "expected": "match",
+    "gl_balance": 1000081.77,
+    "risk_balance": 1000000.0
+  }
+]

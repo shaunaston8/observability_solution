@@ -1,0 +1,56 @@
+{
+  "columns": [
+    {
+      "name": "exposure_id",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "facility_id",
+      "nullable": false,
+      "type": "string"
+    },
+    {
+      "name": "snapshot_date",
+      "nullable": false,
+      "type": "date"
+    },
+    {
+      "name": "drawn_amount",
+      "nullable": false,
+      "type": "number"
+    },
+    {
+      "name": "undrawn_amount",
+      "nullable": false,
+      "type": "number"
+    },
+    {
+      "name": "ead",
+      "nullable": false,
+      "type": "number"
+    },
+    {
+      "name": "lgd",
+      "nullable": false,
+      "type": "number"
+    },
+    {
+      "name": "rwa",
+      "nullable": false,
+      "type": "number"
+    },
+    {
+      "name": "loaded_at",
+      "nullable": false,
+      "type": "datetime"
+    }
+  ],
+  "dataset": "exposures_daily",
+  "domain": "Credit Exposures",
+  "freshness_expectation": "T+1 09:00",
+  "primary_key": [
+    "exposure_id"
+  ],
+  "version": 1
+}

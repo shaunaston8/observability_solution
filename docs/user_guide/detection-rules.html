@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detection Rules · RiskLens User Guide</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="layout">
+<nav><div class="brand">RiskLens</div><div class="sub">User Guide</div>
+<div class="section">Start here</div>
+<a href="index.html">Getting Started</a>
+<div class="section">The seven views</div>
+<a href="live-data-health.html">Live Data Health</a>
+<a href="ai-agent-fleet.html">AI Agent Fleet</a>
+<a href="exceptions-feed.html">Exceptions Feed</a>
+<a href="detection-rules.html" class="active">Detection Rules</a>
+<a href="agentic-actions.html">Agentic Actions</a>
+<a href="remediation-log.html">Remediation Log</a>
+<a href="connectors.html">Connectors</a>
+<a href="reports-views.html">Reports & Views</a>
+<div class="section">Reference</div>
+<a href="glossary.html">Glossary</a>
+</nav>
+<main>
+<h1>Detection Rules</h1>
+<div class="lede">Three sources of detection: built-in rules, checks auto-provisioned at onboarding, and rules your domain experts author from governed templates. Plus learned anomaly monitors.</div>
+
+<h2>Authoring a rule (New rule)</h2>
+<div class="step"><div class="n">1</div><div>Name the rule and pick a <b>dataset</b> (dropdowns are
+fed from live schema).</div></div>
+<div class="step"><div class="n">2</div><div>Pick the <b>category</b> — the RDARR metric the rule
+protects. It constrains the templates: <b>accuracy</b> &rarr; value range &middot;
+<b>completeness</b> &rarr; null-rate / uniqueness &middot; <b>timeliness</b> &rarr;
+freshness.</div></div>
+<div class="step"><div class="n">3</div><div>Fill the template parameters (column, bounds,
+thresholds) and pick a severity.</div></div>
+<div class="step"><div class="n">4</div><div><b>Test rule (dry run)</b> evaluates against live data
+right now — breach count and sample records, nothing saved, no exception raised.</div></div>
+<div class="step"><div class="n">5</div><div><b>Save &amp; activate.</b> The rule evaluates every
+replay tick from then on. Toggle it off or delete it any time.</div></div>
+<div class="warn"><b>Governed by design:</b> rules are composed from templates, never free-form SQL,
+and every definition is validated against live schema before anything executes. When a user rule
+breaches, the remediation is a <b>data-quality task routed to the dataset steward</b> — user-authored
+rules never auto-mutate data.</div>
+
+<h2>Built-in rules</h2>
+<p>The platform's configured rules (thresholds live in <code>config/detection_rules.yaml</code>, not
+code): freshness, orphaned records, rating staleness, collateral valuation gaps, GL reconciliation,
+duplicates, schema drift (contract violations), timezone inconsistencies — plus the four agent
+monitors (drift, calibration, override spikes, guardrail clusters). Each row shows how many
+exceptions the rule has raised and how many remain open.</p>
+
+<h2>Learned anomaly monitors</h2>
+<p>The third layer needs no thresholds at all: baselines (mean &plusmn; std per business date) are
+<b>learned from each dataset's own history</b>, and any metric deviating beyond the z-score limit
+raises an anomaly exception. On the demo timeline the retry-duplicate batch is caught twice — once by
+the duplicates rule, once by the volume monitor that nobody configured. The table shows each
+monitor's current learned baseline, the latest observation and its z-score.</p>
+
+<h2>Auto-provisioned checks</h2>
+<p>Datasets onboarded through the <a href="connectors.html">Add Dataset wizard</a> automatically get
+completeness, freshness and uniqueness checks — zero manual rule-writing. They are listed here
+read-only.</p>
+
+<footer><span>RiskLens &mdash; Credit Risk Data &amp; AI Observability (prototype, synthetic data)</span>
+<span><a href="index.html">Guide home</a></span></footer>
+</main></div></body></html>

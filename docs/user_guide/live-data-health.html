@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Data Health · RiskLens User Guide</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="layout">
+<nav><div class="brand">RiskLens</div><div class="sub">User Guide</div>
+<div class="section">Start here</div>
+<a href="index.html">Getting Started</a>
+<div class="section">The seven views</div>
+<a href="live-data-health.html" class="active">Live Data Health</a>
+<a href="ai-agent-fleet.html">AI Agent Fleet</a>
+<a href="exceptions-feed.html">Exceptions Feed</a>
+<a href="detection-rules.html">Detection Rules</a>
+<a href="agentic-actions.html">Agentic Actions</a>
+<a href="remediation-log.html">Remediation Log</a>
+<a href="connectors.html">Connectors</a>
+<a href="reports-views.html">Reports & Views</a>
+<div class="section">Reference</div>
+<a href="glossary.html">Glossary</a>
+</nav>
+<main>
+<h1>Live Data Health</h1>
+<div class="lede">Domain scorecards against the four RDARR metrics, live KPIs, and freshness SLA error budgets. Everything on this screen moves during replay.</div>
+
+<h2>KPI callouts</h2>
+<table>
+<tr><th>KPI</th><th>Meaning</th></tr>
+<tr><td>Mean time to detect</td><td>Average hours from a break becoming effective (its business date)
+to RiskLens raising the exception.</td></tr>
+<tr><td>Mean time to resolve</td><td>Average hours from detection to verified resolution (the
+originating detection rule re-ran clean).</td></tr>
+<tr><td>Auto-remediated</td><td>Exceptions fixed without a human: Low tier silently, Medium flagged
+for retrospective review.</td></tr>
+<tr><td>FTE hours released</td><td>Simulated capacity release: 1.5 hours of manual investigation
+avoided per auto-remediation.</td></tr>
+<tr><td>Incidents reaching reports</td><td>Daily packs that published while High/Critical exceptions
+were open — the number the board cares about.</td></tr>
+</table>
+
+<h2>Domain scorecards</h2>
+<p>Each domain scores 100 per metric — <b>accuracy</b> (are values right?), <b>completeness</b>
+(is everything there exactly once?), <b>timeliness</b> (did it land by deadline?),
+<b>adaptability</b> (does the pipeline absorb change safely?) — minus a deduction for every open
+exception mapped to that metric (low &minus;5 &middot; medium &minus;12 &middot; high &minus;25
+&middot; critical &minus;40).</p>
+<div class="tip"><b>Click any scorecard</b> to drill into the domain: the datasets behind it (with
+their connectors and data contracts), every rule run against them with raised/open counts, and all
+of the domain's exceptions — each clicking through to the full diagnosis.</div>
+
+<h2>Configure layout</h2>
+<p><b>Configure layout</b> lets you choose which domains and which metrics appear. The choice is
+persisted per user and survives restarts.</p>
+
+<h2>Freshness SLAs &amp; error budgets</h2>
+<p>Each dataset has a deadline (e.g. <code>T+1 09:00</code>) and a target (e.g. 99% of days over a
+30-day window). Misses consume the <b>error budget</b>: at 100% burn the budget is exhausted and every
+further miss is an outright SLA breach. During the golden path, watch the exposures budget burn when
+the day-3 feed arrives two days late.</p>
+
+<footer><span>RiskLens &mdash; Credit Risk Data &amp; AI Observability (prototype, synthetic data)</span>
+<span><a href="index.html">Guide home</a></span></footer>
+</main></div></body></html>
